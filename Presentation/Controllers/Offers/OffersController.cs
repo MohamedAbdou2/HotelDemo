@@ -22,7 +22,7 @@ namespace Presentation.Controllers.Offers
         
         // POST: api/offers
         [HttpPost]
-        [Authorize(Roles = "Staff,Admin")]
+        //[Authorize(Roles = "Staff,Admin")]
         public async Task<IActionResult> Create([FromBody] CreateOfferDto dto)
         {
             var result = await _offerService.CreateAsync(dto);
@@ -56,7 +56,7 @@ namespace Presentation.Controllers.Offers
 
         // PUT: api/offers/{id}
         [HttpPut("{id:guid}")]
-        [Authorize(Roles = "Staff,Admin")]
+        //[Authorize(Roles = "Staff,Admin")]
         public async Task<IActionResult> Update(Guid id, [FromBody] UpdateOfferDto dto)
         {
             var result = await _offerService.UpdateAsync(id, dto);
@@ -72,7 +72,7 @@ namespace Presentation.Controllers.Offers
 
         // DELETE: api/offers/{id}
         [HttpDelete("{id:guid}")]
-        [Authorize(Roles = "Staff,Admin")]
+        //[Authorize(Roles = "Staff,Admin")]
         public async Task<IActionResult> Delete(Guid id)
         {
             var result = await _offerService.DeleteAsync(id);

@@ -6,6 +6,7 @@ using Application.Dtos;
 using Application.Dtos.Offers;
 using Application.Interfaces;
 using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Domain.Models;
 using Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -62,7 +63,7 @@ namespace Application.Services.OfferServices
         public async Task<ResponseDto<IEnumerable<OfferDto>>> GetAllAsync(bool onlyActive = false)
         {
             var listQuerable = await _repository.GetAll(x=>x.IsActive == onlyActive);
-            var offersList = await _mapper.ProjectTo<OfferDto>(listQuerable).ToListAsync();
+            var offersList = await listQuerable.ProjectTo<OfferDto>(_mapper.ConfigurationProvider).ToListAsync();
             return ResponseDto<IEnumerable<OfferDto>>.Success(offersList);
         }
 

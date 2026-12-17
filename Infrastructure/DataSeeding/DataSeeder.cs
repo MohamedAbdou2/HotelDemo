@@ -26,6 +26,10 @@ namespace Infrastructure.DataSeeding
             {
                 var admin = new User
                 {
+                    Username = "admin",
+                    DateOfBirth = DateTime.Now,
+                    IsDeleted = false,
+                    PhoneNumber = "0123456789",
                     FirstName = "admin",
                     LastName = "admin", 
                     Email = "Admin@Company.com",

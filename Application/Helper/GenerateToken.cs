@@ -15,7 +15,7 @@ namespace HotelDemo.Helper
         }
         public string GenerateJwtToken(string userId , string email , List<string> Roles )
         {
-            var key = Encoding.UTF8.GetBytes(jwtSettings.Key);
+            var key = Encoding.ASCII.GetBytes(jwtSettings.Key);
            var creds = new SigningCredentials(new SymmetricSecurityKey(key),SecurityAlgorithms.HmacSha256);
 
             var Claims = new List<Claim>    

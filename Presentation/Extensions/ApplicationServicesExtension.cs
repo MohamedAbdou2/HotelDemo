@@ -1,4 +1,5 @@
 ﻿using Application.Interfaces;
+using Application.MappingProfiles.Offer;
 using Application.Services.OfferServices;
 using Application.Validator;
 using AutoMapper;
@@ -57,7 +58,7 @@ namespace Presentation.Extensions
             opt =>
             {
                 var jwtsettings = configuration.GetSection("Jwt").Get<JwtSettings>();
-                var key = Encoding.UTF8.GetBytes(jwtsettings.Key);
+                var key = Encoding.ASCII.GetBytes(jwtsettings.Key);
                 opt.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
                 {
 
@@ -75,7 +76,8 @@ namespace Presentation.Extensions
             services.AddScoped<IOffers, OfferService>();
             //services.AddScoped<IOfferRepository, OfferRepository>();
             // AutoMapper - scans assembly for all Profile classes
-            services.AddAutoMapper(typeof(Profile).Assembly);
+            //services.AddAutoMapper(typeof(Profile).Assembly);
+            services.AddAutoMapper(typeof(OfferProfile).Assembly);
 
         }
     }
